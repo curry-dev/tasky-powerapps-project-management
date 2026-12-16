@@ -16,6 +16,7 @@ This was a hands-on project to learn Power Platform. The sample data is fictiona
 - [Architecture](#architecture)
 - [Data model](#data-model)
 - [Application design](#application-design)
+- [Screenshots](#screenshots)
 - [Implementation highlights](#implementation-highlights)
 - [Reproduce the application](#reproduce-the-application)
 - [What I would improve](#what-i-would-improve)
@@ -110,6 +111,56 @@ See [list schema](docs/sharepoint-schema.md) and the [Excel dataset](sharepoint/
 
 I created four reusable components so I would not have to repeat navigation and popup logic on every screen. Both boards group records by status, not by assignee.
 
+## Screenshots
+
+### Component Create
+
+![component-create](screenshots/component-create.png)
+
+### Component Delete
+
+![component-delete](screenshots/component-delete.png)
+
+### Screen Home
+
+![screen-home](screenshots/screen-home.png)
+
+### Screen Project Edit
+
+![screen-project-edit](screenshots/screen-project-edit.png)
+
+### Screen Project Form
+
+![screen-project-form](screenshots/screen-project-form.png)
+
+### Screen Projects
+
+![screen-projects](screenshots/screen-projects.png)
+
+### Screen Task Edit
+
+![screen-task-edit](screenshots/screen-task-edit.png)
+
+### Screen Task Form
+
+![screen-task-form](screenshots/screen-task-form.png)
+
+### Screen Tasks
+
+![screen-tasks](screenshots/screen-tasks.png)
+
+### List Projects
+
+![list-projects](sharepoint/list-projects.png)
+
+### List Tasks 1
+
+![list-tasks-1](sharepoint/list-tasks-1.png)
+
+### List Tasks2
+
+![list-tasks2](sharepoint/list-tasks2.png)
+
 ## Implementation highlights
 
 ### Dynamic status boards
@@ -162,7 +213,7 @@ See [Power Fx examples](powerfx/formulas.md) for the control formulas.
 6. Bind form data sources, fields, selected records and form modes. Configure success and failure handling.
 7. Test creation, editing, cancellation, status changes, task association and deletion with a non-production account before publishing.
 
-The app needs to be set up manually in Power Apps Studio.
+I also provide the [native canvas app export](app/tasky-export_20260718163711.zip). Import the package in Power Apps, remap connections to your own SharePoint lists and Office 365 Users connection, then test before publishing. The manual steps above are an alternative.
 
 ## What I would improve
 
@@ -182,6 +233,9 @@ These are the things I would work on next before using the app in production.
 ```text
 tasky-powerapps-project-management/
 ├── README.md
+├── app/
+│   └── tasky-export_20260718163711.zip
+├── screenshots/
 ├── docs/
 │   └── sharepoint-schema.md
 ├── data/
@@ -190,7 +244,8 @@ tasky-powerapps-project-management/
 ├── sharepoint/
 │   ├── data.xlsx
 │   ├── Projects.csv
-│   └── Tasks.csv
+│   ├── Tasks.csv
+│   └── list screenshots (3 PNG files)
 ├── powerfx/
 │   └── formulas.md
 └── .gitignore
