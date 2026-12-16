@@ -1,6 +1,6 @@
 # SharePoint list schema
 
-Derived from the original list schema exports. Create lists with the following display names and types. SharePoint generates ID automatically. Text fields in the original export allow up to 255 characters.
+I set up two SharePoint lists. SharePoint generates the ID automatically, and single-line text fields can hold up to 255 characters.
 
 | Projects field | Type | Choices / notes |
 |---|---|---|
@@ -25,4 +25,4 @@ Derived from the original list schema exports. Create lists with the following d
 | Priority | Choice | Low; Medium; High; Critical |
 | Assigned To | Person | Select a user in your tenant |
 
-The CSV examples are newly created synthetic records, not original exports. Person fields are omitted; assign users manually. Verify internal column names in your environment before applying formulas.
+I use synthetic CSV records for demonstration and assign person fields manually. Verify internal column names in your environment before applying formulas.

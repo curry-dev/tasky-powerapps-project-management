@@ -1,6 +1,6 @@
 # Power Fx implementation reference
 
-Examples transcribed from the preserved app definitions. Apply to the relevant control property in Power Apps Studio; this is not a standalone executable source file. Not runtime-tested in the current environment.
+Here are the Power Fx formulas for the app. Each snippet goes into the relevant control property in Power Apps Studio.
 
 ## Task board — gallery Items
 ```powerfx
@@ -46,9 +46,9 @@ SubmitForm(Form1_1)
 ```powerfx
 Set(varProject, Blank()); Back(); Notify("Project saved", NotificationType.Success)
 ```
-## Delete confirmation — original behavior
+## Delete confirmation
 ```powerfx
 If(!IsBlank(varTask), Remove(Tasks, varTask), Remove(Projects, varProject));
 Set(varTask, Blank()); Set(varProject, Blank()); Set(varPopupDelete, false); Back();
 ```
-The original deletion formula does not cascade to child tasks or explicitly handle connector failures. Validate and improve before production use.
+Deleting a project does not currently delete its tasks. I would also add error handling for failed delete requests.

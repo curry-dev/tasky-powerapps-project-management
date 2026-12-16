@@ -1,28 +1,28 @@
 # Tasky | Project & Task Management
 
-**A low-code workspace for organizing projects, tracking work and managing task lifecycles with Microsoft Power Platform.**
+**A Power Apps project for keeping track of projects and tasks in one place.**
 
 ![Power Apps](https://img.shields.io/badge/Power%20Apps-742774?style=for-the-badge&logo=powerapps&logoColor=white) ![SharePoint](https://img.shields.io/badge/SharePoint%20Online-008272?style=for-the-badge) ![Power Fx](https://img.shields.io/badge/Power%20Fx-742774?style=for-the-badge) ![Microsoft 365](https://img.shields.io/badge/Microsoft%20365-D83B01?style=for-the-badge) ![Status](https://img.shields.io/badge/Status-Archived%20prototype-64748b?style=for-the-badge)
 
 ## Overview
 
-Tasky is a Microsoft Power Apps canvas application that brings project records and their associated tasks into a single workspace. Instead of maintaining disconnected spreadsheets, users can browse status-based boards, assign work, manage dates and priorities, and navigate from a project to its child tasks. SharePoint Online provides persistence while Power Fx handles navigation, filtering, form submission and application state.
+I built Tasky to keep projects and their tasks in one place instead of tracking them in separate spreadsheets. You can assign tasks, set due dates and priorities, and see what is in progress or completed. I used SharePoint lists to store the data and Power Fx to handle filtering, navigation and forms.
 
-This repository documents a tutorial-based implementation. The original application export is retained privately; the public edition contains source-derived formula examples, architecture documentation and synthetic sample data. A live deployment is not included.
+This was a hands-on project to learn Power Platform. The sample data is fictional, and the app is not currently hosted.
 
 ## Contents
 
-- [Capabilities](#capabilities)
+- [Features](#features)
 - [Architecture](#architecture)
 - [Data model](#data-model)
 - [Application design](#application-design)
 - [Implementation highlights](#implementation-highlights)
 - [Reproduce the application](#reproduce-the-application)
-- [Engineering considerations](#engineering-considerations)
+- [What I would improve](#what-i-would-improve)
 - [Repository layout](#repository-layout)
 - [Acknowledgments](#acknowledgments)
 
-## Capabilities
+## Features
 
 | Capability | Implementation |
 |---|---|
@@ -59,7 +59,7 @@ flowchart LR
     S -. Project ID .-> Q
 ```
 
-The canvas app is both the presentation layer and application logic layer. There is no separate custom API or SQL database in the original implementation. SharePoint supplies list storage and person/choice fields; the Office 365 Users connector supplies user context.
+I kept the architecture simple: the canvas app talks directly to SharePoint, so there is no separate API or SQL database. The Office 365 Users connector provides user profile information.
 
 ## Data model
 
@@ -89,14 +89,14 @@ erDiagram
     }
 ```
 
-The diagram describes the intended logical relationship, not an enforced database foreign key. The original Project ID column is a SharePoint Number field. Person and Choice fields are represented as strings in the diagram for readability.
+I link tasks to projects using a numeric Project ID. SharePoint does not enforce this relationship as a foreign key. Person and Choice fields are represented as strings in the diagram for readability.
 
 | List | Status values |
 |---|---|
 | Projects | In Progress, Completed |
 | Tasks | To Do, In Progress, Completed, Ready for QA |
 
-See [list schema](docs/sharepoint-schema.md) and the synthetic CSV examples in [`data/`](data/).
+See [list schema](docs/sharepoint-schema.md) and the [Excel dataset](sharepoint/data.xlsx) and SharePoint list exports ([Projects](sharepoint/Projects.csv), [Tasks](sharepoint/Tasks.csv)). The smaller CSV examples in [`data/`](data/) are useful for testing.
 
 ## Application design
 
@@ -108,19 +108,19 @@ See [list schema](docs/sharepoint-schema.md) and the synthetic CSV examples in [
 | Task Form | Capture task attributes, association and assignment |
 | Project Form | Manage project attributes and display related tasks ordered by due date |
 
-The four reusable components separate navigation and popup interactions from screen-specific logic. The screen names My Tasks and My Projects do not imply user-level filtering: the preserved gallery formulas filter by status, not by assignee.
+I created four reusable components so I would not have to repeat navigation and popup logic on every screen. Both boards group records by status, not by assignee.
 
 ## Implementation highlights
 
 ### Dynamic status boards
 
-The outer gallery uses `Choices(Tasks.Status)` and the nested gallery uses:
+I configure the outer gallery with `Choices(Tasks.Status)` and the nested gallery with:
 
 ```powerfx
 Filter(Tasks, Status.Value = ThisItem.Value)
 ```
 
-This avoids hard-coding the status columns in the UI. Priority remains a separate field.
+This way, I do not have to hard-code each status column. Priority is a separate field.
 
 ### Project-to-task navigation
 
@@ -148,9 +148,9 @@ flowchart TD
     H --> I
 ```
 
-The preserved OnSuccess formulas clear selection, navigate back and show a success notification. Explicit failure messaging is a recommended enhancement, not a verified feature.
+When a form saves successfully, I clear the selected record, go back and show a notification. I still want to add better error messages for failed saves.
 
-See [Power Fx examples](powerfx/formulas.md) for source-derived formulas.
+See [Power Fx examples](powerfx/formulas.md) for the control formulas.
 
 ## Reproduce the application
 
@@ -162,9 +162,9 @@ See [Power Fx examples](powerfx/formulas.md) for source-derived formulas.
 6. Bind form data sources, fields, selected records and form modes. Configure success and failure handling.
 7. Test creation, editing, cancellation, status changes, task association and deletion with a non-production account before publishing.
 
-This is a manual reconstruction guide, not an automated deployment or a tested import package.
+The app needs to be set up manually in Power Apps Studio.
 
-## Engineering considerations
+## What I would improve
 
 | Area | Current design / recommended next step |
 |---|---|
@@ -175,7 +175,7 @@ This is a manual reconstruction guide, not an automated deployment or a tested i
 | Lifecycle | Save a project before creating its child tasks; prevent orphaned tasks when deleting projects. |
 | Maintainability | Consider environment-specific connection references and solution-aware deployment for future iterations. |
 
-These are proposed improvements, not claims of production deployment or measured performance.
+These are the things I would work on next before using the app in production.
 
 ## Repository layout
 
@@ -187,6 +187,10 @@ tasky-powerapps-project-management/
 ├── data/
 │   ├── projects.csv
 │   └── tasks.csv
+├── sharepoint/
+│   ├── data.xlsx
+│   ├── Projects.csv
+│   └── Tasks.csv
 ├── powerfx/
 │   └── formulas.md
 └── .gitignore
@@ -197,5 +201,3 @@ tasky-powerapps-project-management/
 - [Original video tutorial](https://www.youtube.com/watch?v=iNaxJ0PJ4Dw) — learning reference for this implementation.
 - [Microsoft Power Apps documentation](https://learn.microsoft.com/en-us/power-apps/)
 - [Power Fx documentation](https://learn.microsoft.com/en-us/power-platform/power-fx/)
-
-The public documentation is based on the preserved application export and project notes. No license is asserted for third-party tutorial material.
